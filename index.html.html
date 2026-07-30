@@ -1,0 +1,588 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+  :root{
+    --paper:#F5F6F8; --card:#FFFFFF; --ink:#12161C; --ink-soft:#5A6472; --line:#E7EAEF;
+    --green:#0B8A5B; --green-bg:#E7F6EF; --green-ink:#065F41;
+    --amber:#C97B0A; --amber-bg:#FDF3E2; --amber-ink:#8A5504;
+    --live:#E23636; --live-bg:#FDECEC;
+    --blue:#2360D8; --blue-bg:#E9F0FE; --blue-ink:#173F94;
+    --shadow:0 1px 2px rgba(18,22,28,.05),0 8px 24px rgba(18,22,28,.06);
+    --r:16px;
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--paper);color:var(--ink)}
+  body{font-family:'Inter',system-ui,sans-serif;padding:0;line-height:1.4;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:440px;margin:0 auto;padding:0 14px 60px;min-height:100vh}
+  .disp{font-family:'Space Grotesk','Inter',sans-serif}
+
+  /* header */
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 12px}
+  .brand{display:flex;align-items:center;gap:9px}
+  .logo{width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;
+    display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:15px}
+  .brand b{font-family:'Space Grotesk';font-weight:600;font-size:15px;letter-spacing:.2px}
+  .brand span{display:block;font-size:11px;color:var(--ink-soft);font-weight:500;margin-top:-2px}
+  .rolebtn{border:1px solid var(--line);background:var(--card);border-radius:20px;
+    padding:7px 12px;font-size:12px;font-weight:600;color:var(--ink-soft);cursor:pointer;
+    display:flex;align-items:center;gap:6px}
+  .rolebtn.strat{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .datebar{display:flex;align-items:center;justify-content:space-between;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:9px 12px;margin-bottom:14px}
+  .datebar .who{font-weight:700;font-size:14px;cursor:pointer;border-bottom:1px dashed var(--line);padding-bottom:1px}
+  .datebar .dt{font-size:12.5px;color:var(--ink-soft);font-weight:500;min-width:118px;text-align:center;display:inline-block}
+  .datebar .dt b{color:var(--ink)}
+  .datenav{display:flex;align-items:center;gap:4px}
+  .nav{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;
+    font-size:18px;line-height:1;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center}
+  .nav:active{background:var(--paper)}
+
+  /* HERO status */
+  .hero{border-radius:var(--r);padding:22px 20px;margin-bottom:8px;box-shadow:var(--shadow);
+    transition:background .35s ease,color .35s ease;position:relative;overflow:hidden}
+  .hero.risk{background:var(--amber-bg);color:var(--amber-ink)}
+  .hero.soft{background:var(--blue-bg);color:var(--blue-ink)}
+  .hero.done{background:var(--green);color:#fff}
+  .hero .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    opacity:.8;margin:0 0 8px}
+  .hero .big{font-family:'Space Grotesk';font-weight:700;font-size:30px;line-height:1.02;margin:0}
+  .hero .sub{font-size:14px;font-weight:600;margin:8px 0 0;opacity:.92}
+  .hero .missing{display:flex;align-items:center;gap:8px;margin-top:12px;
+    background:rgba(255,255,255,.55);border-radius:11px;padding:10px 12px;font-weight:600;font-size:14.5px}
+  .hero.done .missing{background:rgba(255,255,255,.16)}
+  .hero .pay{font-family:'Space Grotesk';font-weight:700;font-size:15px}
+
+  /* progress */
+  .prog{margin:16px 4px 6px}
+  .prog .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+  .prog .top .lab{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .prog .top .ct{font-family:'Space Grotesk';font-weight:700;font-size:14px}
+  .bar{height:12px;border-radius:99px;background:#E7EAEF;overflow:hidden;display:flex}
+  .bar i{height:100%;display:block;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+  .bar i.f-amber{background:var(--amber)}
+  .bar i.f-green{background:var(--green)}
+
+  .seclabel{display:flex;align-items:center;gap:8px;margin:22px 4px 10px}
+  .seclabel-txt{font-family:'Space Grotesk';font-weight:700;font-size:13px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink)}
+  .seclabel-sub{font-size:12px;color:var(--ink-soft);font-weight:500}
+
+  /* block group */
+  .block{margin-bottom:10px}
+  .block-h{display:flex;align-items:center;gap:8px;padding:2px 6px 8px}
+  .block-h .dot{width:7px;height:7px;border-radius:99px;background:var(--ink-soft)}
+  .block-h .nm{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .block-h .cnt{font-size:11px;color:var(--ink-soft);margin-left:auto;font-weight:600}
+
+  /* item row */
+  .item{background:var(--card);border:1px solid var(--line);border-radius:13px;
+    margin-bottom:7px;overflow:hidden;transition:border-color .2s}
+  .item.ck{border-color:var(--green);background:linear-gradient(0deg,var(--green-bg),var(--green-bg))}
+  .item.invalid{border-color:var(--live);background:var(--live-bg)}
+  .row{display:flex;align-items:center;gap:11px;padding:12px 13px;cursor:pointer;user-select:none}
+  .check{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;
+    display:grid;place-items:center;background:#fff;transition:.15s}
+  .item.ck .check{background:var(--green);border-color:var(--green)}
+  .check svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;opacity:0;transition:.15s}
+  .item.ck .check svg{opacity:1}
+  .emoji{font-size:19px;flex:none;width:22px;text-align:center}
+  .txt{flex:1;min-width:0}
+  .txt .n{font-size:14.5px;font-weight:600;line-height:1.2}
+  .item.ck .txt .n{color:var(--green-ink)}
+  .txt .meta{font-size:11.5px;color:var(--ink-soft);font-weight:500;margin-top:2px;
+    display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .num{font-family:'Space Grotesk';font-weight:700;font-size:11px;color:var(--ink-soft);
+    background:#EEF0F4;border-radius:6px;padding:1px 6px;flex:none}
+  .tag{font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;letter-spacing:.02em}
+  .tag.fb{background:var(--blue-bg);color:var(--blue-ink)}
+  .tag.vd{background:#EFEAFB;color:#5B36B3}
+  .tag.live{background:var(--live-bg);color:var(--live)}
+  .caret{flex:none;color:var(--ink-soft);transition:transform .2s;font-size:12px}
+  .item.open .caret{transform:rotate(180deg)}
+
+  /* expand */
+  .exp{display:none;padding:0 13px 13px 50px}
+  .item.open .exp{display:block}
+  .model{background:#F3F5F8;border:1px solid var(--line);border-radius:10px;padding:11px 12px;
+    font-size:13px;white-space:pre-wrap;color:#2A303A;line-height:1.5}
+  .model.free{font-style:italic;color:var(--ink-soft)}
+  .copy{margin-top:8px;border:none;background:var(--ink);color:#fff;border-radius:9px;
+    padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'Inter';
+    display:inline-flex;align-items:center;gap:6px}
+  .copy.done{background:var(--green)}
+  .qual{margin-top:10px}
+  .qual .qh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--live);margin-bottom:7px}
+  .qc{display:flex;align-items:center;gap:9px;padding:6px 2px;cursor:pointer;font-size:13px;font-weight:500}
+  .qc .qb{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex:none;
+    display:grid;place-items:center;background:#fff}
+  .qc.on .qb{background:var(--live);border-color:var(--live)}
+  .qc .qb svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+  .qc.on .qb svg{opacity:1}
+
+  /* strategist validation pill */
+  .val{margin-left:auto;flex:none;display:flex;align-items:center;gap:5px}
+  .valbtn{border:1.5px solid var(--line);background:#fff;border-radius:8px;font-size:11px;
+    font-weight:700;padding:5px 9px;cursor:pointer;color:var(--ink-soft)}
+  .valbtn.ok{background:var(--green);border-color:var(--green);color:#fff}
+  .valbtn.no{background:var(--live);border-color:var(--live);color:#fff}
+  .hide{display:none !important}
+
+  /* week */
+  .weekcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:16px;box-shadow:var(--shadow)}
+  .days{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:16px}
+  .day{text-align:center;cursor:pointer}
+  .day .dl{font-size:10.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;margin-bottom:5px}
+  .day .db{height:40px;border-radius:10px;border:1.5px solid var(--line);background:#F7F8FA;
+    display:grid;place-items:center;font-size:16px;font-weight:700;transition:.15s}
+  .day.full .db{background:var(--green-bg);border-color:var(--green);color:var(--green-ink)}
+  .day.today .db{border-color:var(--ink);border-width:2px}
+  .day.zero .db{background:var(--live-bg);border-color:var(--live);color:var(--live)}
+  .day.sel .db{box-shadow:0 0 0 3px rgba(35,96,216,.22);border-color:var(--blue)}
+  .weektot{display:flex;justify-content:space-between;align-items:center;padding-top:4px;
+    border-top:1px dashed var(--line);margin-top:2px}
+  .weektot .lb{font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .weektot .vl{font-family:'Space Grotesk';font-weight:700;font-size:20px}
+  .content{margin-top:8px}
+  .cplat{padding:13px 0;border-top:1px solid var(--line)}
+  .cphead{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+  .cphead .ci{font-size:20px}
+  .cphead .cn{flex:1}
+  .cphead .cn b{font-size:13.5px;font-weight:600;display:block}
+  .cphead .cn small{font-size:11.5px;color:var(--ink-soft)}
+  .cphead .cc{font-family:'Space Grotesk';font-weight:700;font-size:13px;color:var(--ink-soft)}
+  .cphead .cc.full{color:var(--green)}
+  .slot{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .slot .sb{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;
+    display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink-soft);background:#fff}
+  .slot.on .sb{background:var(--green);border-color:var(--green);color:#fff}
+  .slot input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px 11px;
+    font-size:12.5px;font-family:'Inter';background:#F7F8FA;color:var(--ink)}
+  .slot input:focus{outline:none;border-color:var(--ink);background:#fff}
+  .slot .open{flex:none;text-decoration:none;font-size:12px;font-weight:700;color:var(--blue);
+    background:var(--blue-bg);border-radius:8px;padding:8px 10px}
+
+  .send{width:100%;border:none;background:var(--ink);color:#fff;border-radius:14px;padding:15px;
+    font-size:14.5px;font-weight:700;font-family:'Inter';cursor:pointer;margin-top:14px;
+    display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow)}
+  .send:active{transform:scale(.99)}
+  .foot{text-align:center;color:var(--ink-soft);font-size:11px;margin:22px 0 4px;line-height:1.6}
+  .reset{background:none;border:none;color:var(--ink-soft);font-size:11.5px;text-decoration:underline;
+    cursor:pointer;font-weight:600}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:13px;font-weight:600;
+    opacity:0;transition:.25s;pointer-events:none;z-index:50;box-shadow:var(--shadow)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .stratnote{background:var(--blue-bg);color:var(--blue-ink);border-radius:11px;padding:10px 13px;
+    font-size:12.5px;font-weight:600;margin-bottom:12px;display:flex;gap:8px;align-items:flex-start}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">H</div>
+      <div><b>Fixo diário</b><span>HIOVE · estrutura oficial</span></div>
+    </div>
+    <button class="rolebtn" id="role">👤 Expert</button>
+  </header>
+
+  <div class="datebar">
+    <span class="who" id="who" title="Toque pra renomear o Expert">Expert</span>
+    <div class="datenav">
+      <button class="nav" id="prev" aria-label="dia anterior">‹</button>
+      <span class="dt" id="dt">—</span>
+      <button class="nav" id="next" aria-label="próximo dia">›</button>
+    </div>
+  </div>
+
+  <div class="stratnote hide" id="stratnote">🛡️ Modo estrategista — você está <b>validando</b> as entregas. Toque em ✓ ou ✕ em cada item. O que o Expert marcou aparece pré-preenchido.</div>
+
+  <div class="hero risk" id="hero">
+    <p class="eyebrow" id="he">O dia de hoje</p>
+    <h1 class="big" id="hb">Falta tudo</h1>
+    <p class="sub" id="hs">Comece pelo bom dia ☀️</p>
+    <div class="missing" id="hm"><span id="hmt">—</span></div>
+  </div>
+
+  <div class="prog">
+    <div class="top"><span class="lab">Obrigações do dia</span><span class="ct" id="pct">0/13</span></div>
+    <div class="bar"><i class="f-amber" id="pbar" style="width:0%"></i></div>
+  </div>
+
+  <div class="seclabel">
+    <span class="seclabel-txt">O dia</span>
+    <span class="seclabel-sub">13 obrigações · na ordem · tudo ou nada · $25</span>
+  </div>
+
+  <div id="list"></div>
+
+  <button class="send" id="send">📤 Enviar status pro grupo</button>
+
+  <div class="seclabel">
+    <span class="seclabel-txt">A semana</span>
+    <span class="seclabel-sub">seg–sáb · 6 dias × $25 = $150 · domingo folga</span>
+  </div>
+
+  <div class="weekcard">
+    <div class="days" id="days"></div>
+    <div class="weektot">
+      <span class="lb">Dias completos nesta semana</span>
+      <span class="vl" id="wtot">$0</span>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+
+  <p class="foot">
+    Vídeos contam pra semana, não pro dia.<br>
+    <button class="reset" id="reset">Limpar dia</button>
+  </p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- MODELO DE DADOS: as 13 obrigações ----------
+const M = {
+  bomdia:`Bom dia, família! ☀️☀️\n\nUm excelente e abençoado dia pra todos nós!\n\nVamos pra cima em busca de mais um dia positivo nas nossas LIVES AO VIVO. 🙏🏻`,
+  crono:`📅 CRONOGRAMA DE HOJE\n\n🕛 Período da manhã – LIVE AO VIVO\n🎥 Período da tarde – Dica de estratégia\n🕛 Período da noite – LIVE AO VIVO\n\nHoje vamos manter tudo bem organizado para ninguém operar com pressa ou sem foco.\n\nEstejam presentes nos períodos da manhã e da noite, sempre com gerenciamento e disciplina. 🙏🚀`,
+  cta:`Em breve irei começar as operações, e é de EXTREMA IMPORTÂNCIA que vocês deixem sua conta na HIOVE preparada para não perder NENHUMA OPERAÇÃO ⬇️‼️\n\n🔗 CLIQUE AQUI E CADASTRE-SE: (insira seu link de afiliado)\n\n‼️ AGUARDE O INÍCIO DAS OPERAÇÕES ‼️`,
+  fbcta:`🤑 Meu aluno colocando R$xxxx no bolso só acompanhando algumas entradas da nossa live!!!\n\n💰 Ver vocês conseguindo fazer dinheiro com o mercado é muito gratificante pra mim!!! Bora que hoje tem mais live junto com vocês.\n\nComeça no período da manhã.`,
+  pre1:`Faltam só 30 minutinhos pra nossa live do período da manhã! Já vai preparando o gráfico e a banca aí.\n\n⚠️ Quem ainda não tem conta na HIOVE precisa criar AGORA — sem cadastro feito, você não entra nas operações de hoje.\n\n🔗 CLIQUE AQUI E CADASTRE-SE: (seu link de afiliado)\n\nTe vejo lá! ➡️`,
+  live:`🔴🔴 ESTOU AO VIVO AGORA 🔴🔴\n\n👉🏼 (link da live)`,
+  placar:`✅ PLACAR DA LIVE DE HOJE\n\n📸 (print do resultado)\n\nMais um dia de operação com gerenciamento, disciplina e resultado na mesa. 💪\n\nQuem tava com a gente ao vivo viu como o processo é feito de verdade — sem chute, sem sorte. 🎯`,
+  fb1:`🙌 Fechamos mais uma live com muita gente satisfeita com o resultado de hoje!\n\n💬 "(print ou depoimento de um aluno/seguidor sobre a live)"\n\nIsso é o que me motiva a continuar entregando live após live. Bora que a próxima já já começa. 🚀`,
+  pre2:`Faltam só 30 minutinhos pra nossa live do período da noite! Já vai preparando o gráfico e a banca aí.\n\n⚠️ Quem ainda não tem conta na HIOVE precisa criar AGORA — sem cadastro feito, você não entra nas operações de hoje.\n\n🔗 CLIQUE AQUI E CADASTRE-SE: (seu link de afiliado)\n\nTe vejo lá! ➡️`,
+  fb2:`🙌 Fechamos mais uma live com muita gente satisfeita com o resultado de hoje!\n\n💬 "(print ou depoimento de um aluno/seguidor sobre a live)"\n\nIsso é o que me motiva a continuar entregando live após live. Foi um ótimo encerramento de dia. 🚀`
+};
+const QUAL = ["Durou no mínimo 1h","Interagiu com o chat o tempo todo","CTA HIOVE + grupo Copy/VIP","Placar/print no encerramento","Não abandonou / não encerrou antes"];
+
+const ITEMS = [
+  {n:1, bl:"Abertura",  e:"☀️", nm:"Bom dia",                model:M.bomdia},
+  {n:2, bl:"Abertura",  e:"🗓️", nm:"Cronograma do dia",     model:M.crono},
+  {n:3, bl:"Conversão", e:"🔗", nm:"CTA HIOVE",              model:M.cta},
+  {n:4, bl:"Conversão", e:"💬", nm:"Feedback com CTA",       model:M.fbcta, fb:true},
+  {n:5, bl:"Live 1",    e:"🔘", nm:"Pré-live 1",             model:M.pre1, video:true},
+  {n:6, bl:"Live 1",    e:"🎥", nm:"Live 1 (manhã)",         model:M.live, live:true},
+  {n:7, bl:"Live 1",    e:"📊", nm:"Pós-live 1 (placar)",    model:M.placar},
+  {n:8, bl:"Live 1",    e:"📝", nm:"Feedback da Live 1",     model:M.fb1, fb:true},
+  {n:9, bl:"Autoridade",e:"💡", nm:"Insight / dica",         model:null},
+  {n:10,bl:"Live 2",    e:"🔘", nm:"Pré-live 2",             model:M.pre2, video:true},
+  {n:11,bl:"Live 2",    e:"🎥", nm:"Live 2 (noite)",         model:M.live, live:true},
+  {n:12,bl:"Live 2",    e:"📊", nm:"Pós-live 2 (placar)",    model:M.placar},
+  {n:13,bl:"Live 2",    e:"📝", nm:"Feedback da Live 2",     model:M.fb2, fb:true},
+];
+const FB = new Set([4,8,13]); // itens de feedback (recuperáveis por fora)
+
+// ---------- STORAGE: salva no aparelho do Expert (localStorage) + fallback ----------
+const mem = {};
+function sGet(k){ try{ return localStorage.getItem(k); }catch(e){ return (k in mem)?mem[k]:null; } }
+function sSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
+
+// ---------- ESTADO ----------
+function localKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0'); }
+function todayKey(){ return localKey(new Date()); }
+function mondayOf(d){ const day=(d.getDay()+6)%7; const m=new Date(d); m.setDate(d.getDate()-day); m.setHours(0,0,0,0); return m; }
+function weekKey(){ return "week:"+localKey(mondayOf(new Date())); }
+let role="expert";
+let day = { done:{}, val:{}, qual:{} };   // done[n]=bool ; val[n]='ok'|'no'|null ; qual[n]=[bool x5]
+let week = { days:{}, yt:['','',''], tk:['','',''] }; // yt/tk: até 3 links por rede
+let viewDate = new Date(); viewDate.setHours(0,0,0,0);   // dia em visualização
+
+const wK = weekKey();                       // semana atual (fixa)
+function dayK(){ return "day:"+localKey(viewDate); }
+
+async function load(){
+  const nm = await sGet('expert-name'); if(nm) document.getElementById('who').textContent=nm;
+  const w = await sGet(wK); if(w) week = JSON.parse(w);
+  ['yt','tk'].forEach(k=>{ if(!Array.isArray(week[k])) week[k]=['','','']; });
+  await loadDay();
+  updateDateBar(); renderWeek();
+}
+async function loadDay(){
+  day = { done:{}, val:{}, qual:{} };
+  const d = await sGet(dayK()); if(d) day = JSON.parse(d);
+  ITEMS.forEach(i=>i._open=false);
+  render();
+}
+async function saveDay(){ await sSet(dayK(), JSON.stringify(day)); }
+async function saveWeek(){ await sSet(wK, JSON.stringify(week)); }
+
+async function selectDay(d){
+  await saveDay();
+  viewDate = new Date(d); viewDate.setHours(0,0,0,0);
+  updateDateBar(); await loadDay(); renderWeek();
+}
+function shiftDay(delta){
+  const mon = mondayOf(new Date()); const sat = new Date(mon); sat.setDate(mon.getDate()+5);
+  const d = new Date(viewDate); d.setDate(viewDate.getDate()+delta); d.setHours(0,0,0,0);
+  if(d<mon || d>sat) return;   // navega só dentro da semana (seg–sáb)
+  selectDay(d);
+}
+function updateDateBar(){
+  const wd=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][viewDate.getDay()];
+  const isToday = localKey(viewDate)===todayKey();
+  document.getElementById('dt').innerHTML = (isToday?'<b>hoje</b> · ':'')+
+    `${wd}, ${String(viewDate.getDate()).padStart(2,'0')}/${String(viewDate.getMonth()+1).padStart(2,'0')}`;
+}
+
+// ---------- LÓGICA DE CONCLUSÃO ----------
+function liveValid(n){ const q=day.qual[n]||[]; return QUAL.every((_,i)=>q[i]); }
+function itemDone(it){
+  if(!day.done[it.n]) return false;
+  if(it.live) return liveValid(it.n);   // live só conta se qualidade ok
+  return true;
+}
+function missing(){ return ITEMS.filter(it=>!itemDone(it)); }
+
+// ---------- RENDER LISTA ----------
+const listEl = document.getElementById('list');
+function render(){
+  const blocks = [...new Set(ITEMS.map(i=>i.bl))];
+  listEl.innerHTML = blocks.map(bl=>{
+    const its = ITEMS.filter(i=>i.bl===bl);
+    const dn = its.filter(itemDone).length;
+    return `<div class="block"><div class="block-h">
+        <span class="dot"></span><span class="nm">${bl}</span>
+        <span class="cnt">${dn}/${its.length}</span></div>
+      ${its.map(rowHTML).join('')}</div>`;
+  }).join('');
+  bind();
+  updateHero();
+}
+function rowHTML(it){
+  const done = itemDone(it);
+  const open = it._open?'open':'';
+  const badInvalid = it.live && day.done[it.n] && !liveValid(it.n);
+  const tags = [
+    it.fb?'<span class="tag fb">recuperável</span>':'',
+    it.video?'<span class="tag vd">vídeo bolinha · 30 min antes</span>':'',
+    it.live?'<span class="tag live">confira os 5 critérios</span>':''
+  ].join('');
+  const stratVal = role==='strat' ? `<div class="val">
+      <button class="valbtn ${day.val[it.n]==='ok'?'ok':''}" data-ok="${it.n}">✓</button>
+      <button class="valbtn ${day.val[it.n]==='no'?'no':''}" data-no="${it.n}">✕</button></div>` : '';
+  let exp='';
+  if(it.model!==null){
+    exp = `<div class="model">${escapeHtml(it.model)}</div>
+      <button class="copy" data-copy="${it.n}">📋 Copiar mensagem</button>`;
+  } else {
+    exp = `<div class="model free">Sem texto fixo — escreva com a sua voz. Só precisa ser uma dica real de estratégia ou operacional que agregue pra quem está no grupo.</div>`;
+  }
+  if(it.live){
+    exp += `<div class="qual"><div class="qh">⚠️ Pra live valer, confirme:</div>
+      ${QUAL.map((q,i)=>`<div class="qc ${(day.qual[it.n]||[])[i]?'on':''}" data-q="${it.n}" data-qi="${i}">
+        <span class="qb"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>${q}</div>`).join('')}</div>`;
+  }
+  return `<div class="item ${done?'ck':''} ${badInvalid?'invalid':''} ${open}" data-n="${it.n}">
+    <div class="row" data-toggle="${it.n}">
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>
+      <span class="emoji">${it.e}</span>
+      <span class="txt"><span class="n">${it.nm}</span>
+        <span class="meta"><span class="num">${String(it.n).padStart(2,'0')}</span>${tags}</span></span>
+      ${stratVal}
+      <span class="caret" data-exp="${it.n}">▾</span>
+    </div>
+    <div class="exp">${exp}</div>
+  </div>`;
+}
+function escapeHtml(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+function bind(){
+  document.querySelectorAll('[data-toggle]').forEach(el=>el.onclick=(ev)=>{
+    if(ev.target.closest('[data-exp]')||ev.target.closest('.val')) return;
+    const n=+el.dataset.toggle;
+    if(role==='strat'){ toggleExp(n); return; }
+    day.done[n]=!day.done[n];
+    saveDay(); render(); syncWeek();
+  });
+  document.querySelectorAll('[data-exp]').forEach(el=>el.onclick=(ev)=>{ev.stopPropagation();toggleExp(+el.dataset.exp);});
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=(ev)=>{ev.stopPropagation();
+    const it=ITEMS.find(i=>i.n==b.dataset.copy);
+    navigator.clipboard?.writeText(it.model).then(()=>{},()=>{});
+    b.classList.add('done');b.textContent='✓ Copiado!';toast('Mensagem copiada — cola no grupo');
+    setTimeout(()=>{b.classList.remove('done');b.textContent='📋 Copiar mensagem';},1600);
+  });
+  document.querySelectorAll('[data-q]').forEach(el=>el.onclick=(ev)=>{ev.stopPropagation();
+    const n=+el.dataset.q,i=+el.dataset.qi; day.qual[n]=day.qual[n]||[false,false,false,false,false];
+    day.qual[n][i]=!day.qual[n][i]; saveDay(); render(); syncWeek();
+  });
+  document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=(ev)=>{ev.stopPropagation();
+    const n=+b.dataset.ok; day.val[n]=day.val[n]==='ok'?null:'ok'; saveDay(); render();});
+  document.querySelectorAll('[data-no]').forEach(b=>b.onclick=(ev)=>{ev.stopPropagation();
+    const n=+b.dataset.no; day.val[n]=day.val[n]==='no'?null:'no'; saveDay(); render();});
+}
+function toggleExp(n){ const it=ITEMS.find(i=>i.n===n); it._open=!it._open; render(); }
+
+// ---------- HERO ----------
+function updateHero(){
+  const miss = missing();
+  const done = 13-miss.length;
+  document.getElementById('pct').textContent = done+"/13";
+  const pbar=document.getElementById('pbar');
+  pbar.style.width=(done/13*100)+"%";
+  const hero=document.getElementById('hero');
+  const he=document.getElementById('he'),hb=document.getElementById('hb'),hs=document.getElementById('hs'),
+        hm=document.getElementById('hm'),hmt=document.getElementById('hmt');
+  hero.classList.remove('risk','soft','done'); pbar.classList.remove('f-amber','f-green');
+
+  if(miss.length===0){
+    hero.classList.add('done'); pbar.classList.add('f-green');
+    he.textContent='Dia completo · 13/13';
+    hb.textContent='Diária garantida ✅';
+    hs.textContent='Tudo cumprido, com qualidade, dentro do cronograma.';
+    hm.innerHTML='<span>Fixo de hoje</span><span class="pay" style="margin-left:auto">$25</span>';
+  } else {
+    const onlyFb = miss.every(m=>FB.has(m.n));
+    const first = miss[0];
+    if(onlyFb){
+      hero.classList.add('soft'); pbar.classList.add('f-amber');
+      he.textContent='Quase lá';
+      hb.textContent='Falta só o feedback';
+      hs.textContent='É o único item recuperável — dá pra postar amanhã. Avise seu estrategista.';
+      hmt.innerHTML=`${first.e} ${first.nm}`;
+    } else {
+      hero.classList.add('risk'); pbar.classList.add('f-amber');
+      he.textContent='Diária em risco';
+      hb.textContent='Falta '+miss.length;
+      hs.textContent=miss.length===1?'Falta 1 pra garantir os $25 de hoje.':'Complete tudo pra garantir os $25 de hoje.';
+      const badLive = miss.find(m=>m.live && day.done[m.n]);
+      hmt.innerHTML = badLive
+        ? `⚠️ ${badLive.e} ${badLive.nm} — marcada, mas falta confirmar a qualidade`
+        : `Próximo que falta: ${first.e} <b>${first.nm}</b>`;
+    }
+  }
+}
+
+// ---------- SEMANA ----------
+const DAYS=['seg','ter','qua','qui','sex','sáb'];
+function syncWeek(){
+  const t=localKey(viewDate);
+  week.days[t] = missing().length===0 ? 'full' : 'partial';
+  saveWeek(); renderWeek();
+}
+function renderWeek(){
+  const wrap=document.getElementById('days');
+  const [my,mm,md]=wK.replace('week:','').split('-').map(Number);
+  const monday=new Date(my,mm-1,md);
+  let full=0;
+  wrap.innerHTML=DAYS.map((d,i)=>{
+    const dd=new Date(monday); dd.setDate(monday.getDate()+i);
+    const key=localKey(dd);
+    const st=week.days[key];
+    const isToday=key===todayKey();
+    const isSel=key===localKey(viewDate);
+    if(st==='full')full++;
+    const cls=st==='full'?'full':(st==='zero'?'zero':'');
+    const face=st==='full'?'$25':(st==='zero'?'$0':'·');
+    return `<div class="day ${cls} ${isToday?'today':''} ${isSel?'sel':''}" data-day="${key}"><div class="dl">${d}</div><div class="db">${face}</div></div>`;
+  }).join('');
+  wrap.querySelectorAll('[data-day]').forEach(el=>el.onclick=()=>{
+    const [yy,mm2,dd2]=el.dataset.day.split('-').map(Number);
+    selectDay(new Date(yy,mm2-1,dd2));
+  });
+  document.getElementById('wtot').textContent='$'+(full*25);
+  renderContent();
+}
+function escapeAttr(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function renderContent(){
+  const wrap=document.getElementById('content');
+  const plats=[
+    {k:'yt', e:'▶️', nm:'YouTube', sub:'3 vídeos · 10min+ · inéditos · dias diferentes'},
+    {k:'tk', e:'🎬', nm:'TikTok & Instagram', sub:'3 vídeos · dias diferentes'}
+  ];
+  wrap.innerHTML=plats.map(p=>{
+    const arr=week[p.k]||['','',''];
+    const done=arr.filter(x=>x&&x.trim()).length;
+    return `<div class="cplat">
+      <div class="cphead"><span class="ci">${p.e}</span>
+        <span class="cn"><b>${p.nm}</b><small>${p.sub}</small></span>
+        <span class="cc ${done===3?'full':''}">${done}/3</span></div>
+      ${arr.map((v,i)=>{const has=v&&v.trim();return `<div class="slot ${has?'on':''}">
+        <span class="sb">${has?'✓':i+1}</span>
+        <input placeholder="Cole o link do vídeo ${i+1}" value="${escapeAttr(v||'')}" data-clink="${p.k}" data-ci="${i}">
+        ${has?`<a class="open" href="${escapeAttr(v)}" target="_blank" rel="noopener">abrir ↗</a>`:''}
+      </div>`;}).join('')}
+    </div>`;
+  }).join('');
+  wrap.querySelectorAll('[data-clink]').forEach(inp=>{
+    inp.oninput=()=>{ const k=inp.dataset.clink,i=+inp.dataset.ci;
+      week[k]=week[k]||['','','']; week[k][i]=inp.value; saveWeek(); };
+    inp.onblur=()=>renderContent();
+  });
+}
+
+// ---------- ROLE TOGGLE ----------
+document.getElementById('role').onclick=()=>{
+  role = role==='expert'?'strat':'expert';
+  const b=document.getElementById('role');
+  b.textContent = role==='strat'?'🛡️ Estrategista':'👤 Expert';
+  b.classList.toggle('strat',role==='strat');
+  document.getElementById('stratnote').classList.toggle('hide',role!=='strat');
+  document.getElementById('send').textContent = role==='strat'?'🛡️ Carimbar validação':'📤 Enviar status pro grupo';
+  render();
+};
+
+// ---------- RESET ----------
+document.getElementById('reset').onclick=()=>{
+  day={done:{},val:{},qual:{}}; ITEMS.forEach(i=>i._open=false); saveDay(); render(); syncWeek(); toast('Dia zerado');
+};
+
+// ---------- MISC ----------
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
+// ---------- ENVIAR STATUS PRO GRUPO ----------
+function buildSummary(){
+  const name=document.getElementById('who').textContent;
+  const dd=`${String(viewDate.getDate()).padStart(2,'0')}/${String(viewDate.getMonth()+1).padStart(2,'0')}`;
+  const miss=missing();
+  let out=`📋 Fixo · ${name} · ${dd}\n`;
+  if(miss.length===0){
+    out+=`✅ DIÁRIA GARANTIDA — 13/13 · $25`;
+  } else {
+    const onlyFb=miss.every(m=>FB.has(m.n));
+    out+=`${onlyFb?'🟦':'⚠️'} ${13-miss.length}/13 — falta: `+miss.map(m=>`${m.e} ${m.nm}`).join(', ');
+    if(onlyFb) out+=`\n(só feedback — recuperável)`;
+  }
+  const vids=[...(week.yt||[]),...(week.tk||[])].filter(x=>x&&x.trim());
+  if(vids.length){ out+=`\n\n🎥 Vídeos da semana (${vids.length}/6):\n`+vids.join('\n'); }
+  return out;
+}
+function buildStratStamp(){
+  const name=document.getElementById('who').textContent;
+  const dd=`${String(viewDate.getDate()).padStart(2,'0')}/${String(viewDate.getMonth()+1).padStart(2,'0')}`;
+  const nos=ITEMS.filter(it=>day.val[it.n]==='no');
+  const oks=ITEMS.filter(it=>day.val[it.n]==='ok').length;
+  if(nos.length>0){
+    return `⛔ ${name} · ${dd} · NÃO VALIDADA\nPendências: `+nos.map(m=>`${m.e} ${m.nm}`).join(', ');
+  }
+  if(oks===13){
+    return `✅ ${name} · ${dd} · DIÁRIA VALIDADA pelo estrategista — 13/13 · $25`;
+  }
+  return `🟡 ${name} · ${dd} · validação incompleta (${oks}/13 conferidos)`;
+}
+function sendStatus(){
+  const text = role==='strat' ? buildStratStamp() : buildSummary();
+  try{ navigator.clipboard&&navigator.clipboard.writeText(text); }catch(e){}
+  const wa='https://wa.me/?text='+encodeURIComponent(text);
+  if(navigator.share){ navigator.share({text}).catch(()=>window.open(wa,'_blank')); }
+  else { window.open(wa,'_blank'); }
+  toast('Status pronto — escolha o grupo');
+}
+document.getElementById('send').onclick=sendStatus;
+
+document.getElementById('who').onclick=async()=>{
+  const cur=document.getElementById('who').textContent;
+  const nv=prompt('Nome do Expert:', cur==='Expert'?'':cur);
+  if(nv!==null){ const v=nv.trim()||'Expert'; document.getElementById('who').textContent=v; await sSet('expert-name',v); toast('Expert: '+v); }
+};
+document.getElementById('prev').onclick=()=>shiftDay(-1);
+document.getElementById('next').onclick=()=>shiftDay(1);
+
+load();
+</script>
